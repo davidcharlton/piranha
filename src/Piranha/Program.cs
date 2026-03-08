@@ -20,8 +20,10 @@ builder.AddPiranha(options =>
     options.UseMemoryCache();
 
     var connectionString = builder.Configuration.GetConnectionString("piranha");
+    var identityConnectionString = builder.Configuration.GetConnectionString("piranha_identity")
+        ?? connectionString;
     options.UseEF<SQLiteDb>(db => db.UseSqlite(connectionString));
-    options.UseIdentityWithSeed<IdentitySQLiteDb>(db => db.UseSqlite(connectionString));
+    options.UseIdentityWithSeed<IdentitySQLiteDb>(db => db.UseSqlite(identityConnectionString));
 });
 
 var app = builder.Build();
