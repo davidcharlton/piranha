@@ -1,11 +1,11 @@
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 WORKDIR /app
 EXPOSE 8080
 
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY src/ReallySmall.Sites/ ./ReallySmall.Sites/
-WORKDIR /src/ReallySmall.Sites
+COPY src/Piranha/ ./Piranha/
+WORKDIR /src/Piranha
 RUN dotnet publish -c Release -o /app/publish
 
 FROM base AS final
@@ -17,4 +17,4 @@ ENV ASPNETCORE_URLS=http://+:8080
 ENV ASPNETCORE_ENVIRONMENT=Production
 ENV ConnectionStrings__piranha="Filename=/data/piranha.db"
 
-ENTRYPOINT ["dotnet", "ReallySmall.Sites.dll"]
+ENTRYPOINT ["dotnet", "Piranha.Site.dll"]
