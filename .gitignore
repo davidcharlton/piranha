@@ -1,0 +1,33 @@
+## .NET
+bin/
+obj/
+publish/
+
+## IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+## OS
+.DS_Store
+Thumbs.db
+
+## SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+## Piranha uploads (local dev only — production uses volume)
+wwwroot/uploads/
+
+## Node (for SCSS build tooling if used)
+node_modules/
+package-lock.json
+
+## Logs
+logs/
+
+## Secrets
+appsettings.Development.json

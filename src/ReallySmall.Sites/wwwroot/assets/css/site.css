@@ -1,0 +1,191 @@
+/* ReallySmall Sites — Starter Theme
+   CSS custom properties for easy per-client customization.
+   Change colors/fonts here or override via Piranha site settings. */
+
+:root {
+    --rs-primary: #2563eb;
+    --rs-primary-hover: #1d4ed8;
+    --rs-text: #1e293b;
+    --rs-text-muted: #64748b;
+    --rs-bg-light: #f8fafc;
+    --rs-bg-dark: #1e293b;
+    --rs-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --rs-font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+    --rs-radius: 0.5rem;
+}
+
+/* Base */
+body {
+    font-family: var(--rs-font-body);
+    color: var(--rs-text);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--rs-font-heading);
+    font-weight: 600;
+    color: var(--rs-text);
+}
+
+a {
+    color: var(--rs-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+a:hover {
+    color: var(--rs-primary-hover);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--rs-radius);
+}
+
+blockquote {
+    color: var(--rs-text-muted);
+    font-size: 1.25rem;
+    font-weight: 300;
+    border-left: 4px solid var(--rs-primary);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+}
+
+/* Navbar */
+.navbar {
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.navbar-brand {
+    font-size: 1.25rem;
+    color: var(--rs-text) !important;
+}
+.navbar .nav-link {
+    color: var(--rs-text-muted);
+    padding: 0.5rem 1rem !important;
+}
+.navbar .nav-link:hover,
+.navbar .active .nav-link {
+    color: var(--rs-primary);
+}
+
+/* Page header / hero */
+header {
+    background-color: var(--rs-bg-light);
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+header .container {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    position: relative;
+}
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+header .lead {
+    font-size: 1.15rem;
+    color: var(--rs-text-muted);
+}
+header.has-image {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+header.has-image .lead {
+    color: rgba(255, 255, 255, 0.9);
+}
+header.has-image .dimmer {
+    background: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    inset: 0;
+}
+
+/* Content blocks */
+main {
+    padding: 2rem 0;
+}
+.block {
+    padding: 0 0 1.5rem;
+}
+.block.column-block .col-md:not(:last-child) {
+    margin-bottom: 1.5rem;
+}
+@media (min-width: 768px) {
+    .block.column-block .col-md:not(:last-child) {
+        margin-bottom: 0;
+    }
+}
+.block.column-block img {
+    height: 100%;
+    object-fit: cover;
+}
+.block.image-gallery-block .carousel {
+    border-radius: var(--rs-radius);
+    overflow: hidden;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--rs-primary);
+    border-color: var(--rs-primary);
+}
+.btn-primary:hover {
+    background-color: var(--rs-primary-hover);
+    border-color: var(--rs-primary-hover);
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: var(--rs-radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.card .card-img,
+.card .card-img-top {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* Blog / posts */
+.post-meta {
+    font-size: 0.875rem;
+    color: var(--rs-text-muted);
+}
+.post-meta span:not(:last-child)::after {
+    content: "·";
+    display: inline-block;
+    padding: 0 0.35rem;
+}
+.archive article {
+    padding-bottom: 1rem;
+}
+
+/* Comments */
+.comments .alert {
+    background: var(--rs-bg-light);
+    border: none;
+    padding: 1.5rem 2rem;
+    border-radius: var(--rs-radius);
+}
+
+/* Pagination */
+.page-link {
+    color: var(--rs-primary);
+    min-width: 2.5rem;
+    text-align: center;
+}
+.page-link:hover {
+    color: var(--rs-primary-hover);
+}
+.page-item.active .page-link {
+    background: var(--rs-primary);
+    border-color: var(--rs-primary);
+}
+
+/* Footer */
+footer {
+    background-color: var(--rs-bg-dark);
+}
